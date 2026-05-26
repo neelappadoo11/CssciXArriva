@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Night Journey - Arriva</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        .map-panel {
+            flex: 1.5;
+            height: calc(100vh - 80px);
+            overflow: hidden;
+            position: relative;
+            background: #1a1030;
+        }
+
+        #route-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .details-panel {
+            flex: 0 0 420px;
+            padding: 44px 40px;
+            background: #ffffff;
+            overflow-y: auto;
+            border-right: 1px solid #eee;
+        }
+
+        .journey-header {
+            margin-bottom: 32px;
+        }
+
+        .journey-header .hero-kicker {
+            color: var(--arriva-blue);
+            letter-spacing: 0.16em;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .journey-header h1 {
+            font-size: 2rem;
+            line-height: 1.15;
+            margin: 0 0 6px 0;
+            font-weight: 800;
+            color: var(--arriva-purple);
+        }
+
+        #date-output {
+            color: #888;
+            font-size: 0.95rem;
+            margin: 6px 0 0 0;
+        }
+
+        /* ---- Timeline ---- */
+        .timeline {
+            margin: 0 0 32px 0;
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .stop {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 0 14px;
+            align-items: start;
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        .stop::after {
+            content: '';
+            position: absolute;
+            left: 56px;
+            top: 28px;
+            width: 3px;
+            height: calc(100% + 8px);
+            background: linear-gradient(to bottom, var(--arriva-blue), rgba(0,135,161,0.15));
+            transform: translateX(6px);
+            z-index: 0;
+        }
+
+        .stop:last-child::after { display: none; }
+
+        .stop .time {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--arriva-purple);
+            line-height: 1.2;
+            padding-top: 4px;
+        }
+
+        .stop-info {
+            padding-bottom: 28px;
+        }
+
+        .stop .station {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1030;
+            line-height: 1.2;
+            padding-top: 4px;
+        }
+
+        .stop .track {
+            display: block;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        /* Intermediate stops inside timeline */
+        .intermediate-stops {
+            margin: 0;
+            padding: 0;
+        }
+
+        .intermediate-stop {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 0 14px;
+            align-items: start;
+            margin-bottom: 0;
+            opacity: 0.65;
+            position: relative;
+        }
+
+        .intermediate-stop::after {
+            content: '';
+            position: absolute;
+            left: 56px;
+            top: 22px;
+            width: 3px;
+            height: calc(100% + 6px);
+            background: rgba(0,135,161,0.2);
+            transform: translateX(6px);
+        }
+
+        .intermediate-stop:last-child::after { display: none; }
+
+        .intermediate-stop .time {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--arriva-purple);
+            padding-top: 3px;
+        }
+
+        .intermediate-stop .station {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #444;
+            display: block;
+            padding: 3px 0 16px 0;
+        }
+
+        /* Stop dots */
+        .stop-dot-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+        }
+
+        .stop-dot-big {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--arriva-blue);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--arriva-blue);
+            z-index: 1;
+        }
+
+        .stop-dot-sm {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--arriva-blue);
+            z-index: 1;
+        }
+
+        /* ---- Train Card ---- */
+        .train-card {
+            background: linear-gradient(135deg, var(--arriva-purple), #3d1578);
+            color: white;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin: 0 0 28px 0;
+            border-left: none;
+        }
+
+        .train-card strong {
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        #service-info {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* ---- Price Section ---- */
+        .price-section {
+            background: #f8f7fc;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .price-section h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #888;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 2.4rem;
+            color: var(--arriva-purple);
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+
+        .journey-duration {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0 0 20px 0;
+        }
+
+        .journey-duration span {
+            font-weight: 700;
+            color: var(--arriva-purple);
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background: var(--arriva-blue);
+            color: white;
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0,135,161,0.3);
+        }
+
+        /* No route state */
+        .no-route-notice {
+            background: #fff3f3;
+            border: 1px solid #ffd0d0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: #c04040;
+            margin-bottom: 24px;
+        }
+
+        /* ---- Map Overlay Badge ---- */
+        .map-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 1000;
+            background: rgba(43,12,90,0.88);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            backdrop-filter: blur(6px);
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 900px) {
+            .ticket-page {
+                flex-direction: column;
+                height: auto;
+            }
+            .details-panel {
+                flex: none;
+                padding: 28px 20px;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            .map-panel {
+                height: 420px;
+                flex: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .map-panel { height: 300px; }
+            .journey-header h1 { font-size: 1.6rem; }
+        }
+
+        /* Custom Leaflet marker styles */
+        .leaflet-popup-content-wrapper {
+            background: var(--arriva-purple, #2b0c5a);
+            color: white;
+            border-radius: 10px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .leaflet-popup-tip { background: var(--arriva-purple, #2b0c5a); }
+        .leaflet-popup-content { margin: 10px 14px; }
+    </style>
+</head>
+
+<body class="arriva-theme">
+
+<header class="hero" style="padding-bottom: 0;">
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="Arriva Logo">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="timetable.html">Timetable</a></li>
+            <li><a href="FAQ.html">FAQ and Reviews</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="ticket-page">
+
+    <!-- LEFT: Journey details -->
+    <div class="details-panel">
+
+        <div class="journey-header">
+            <p class="hero-kicker">YOUR NIGHT JOURNEY</p>
+            <h1><span id="from-output">Departure</span> → <span id="to-output">Destination</span></h1>
+            <p id="date-output">Selected date</p>
+        </div>
+
+        <div class="train-card">
+            <strong>ARRIVA NIGHT TRAIN</strong>
+            <p id="service-info">Overnight service</p>
+        </div>
+
+        <!-- Dynamic timeline injected by JS -->
+        <div class="timeline" id="timeline-wrap"></div>
+
+        <div class="price-section">
+            <h3>Estimated fare</h3>
+            <h2 class="price">From €15.00</h2>
+            <p class="journey-duration">
+                Journey time: <span id="journey-duration">Check timetable</span>
+            </p>
+            <a class="buy-btn"
+               href="https://www.arriva.nl/en/plan-your-trip/travel-planner/"
+               target="_blank">
+               Continue to Arriva booking →
+            </a>
+        </div>
+
+    </div>
+
+    <!-- RIGHT: Interactive Map -->
+    <div class="map-panel">
+        <div class="map-badge">LIVE ROUTE MAP</div>
+        <div id="route-map"></div>
+    </div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// ─── Station coordinates ───────────────────────────────────────────────────
+const stationCoords = {
+    "Amsterdam Centraal":     [52.3791, 4.9003],
+    "Schiphol Airport":       [52.3105, 4.7683],
+    "Zwolle":                 [52.5048, 6.0920],
+    "Lelystad":               [52.5155, 5.4752],
+    "Almere":                 [52.3747, 5.2178],
+    "Almere Centrum":         [52.3747, 5.2178],
+    "Lelystad Centrum":       [52.5155, 5.4752],
+    "Groningen":              [53.2109, 6.5668],
+    "Assen":                  [52.9928, 6.5644],
+    "Maastricht":             [50.8514, 5.6910],
+    "Sittard":                [51.0007, 5.8698],
+    "Roermond":               [51.1937, 5.9875],
+    "Weert":                  [51.2520, 5.7072],
+    "Eindhoven":              [51.4432, 5.4794],
+    "'s-Hertogenbosch":       [51.6978, 5.3037],
+    "Utrecht":                [52.0894, 5.1101],
+    "Amsterdam Bijlmer Arena":[52.3119, 4.9474],
+    "Bijlmer Arena":          [52.3119, 4.9474]
+};
+
+// ─── Timetable routes ─────────────────────────────────────────────────────
+const timetableRoutes = [
+    {
+        name: "Zwolle → Schiphol",
+        service: "Night of Friday to Saturday",
+        stops: [
+            { station: "Zwolle", time: "01:21" },
+            { station: "Lelystad", time: "01:45" },
+            { station: "Almere", time: "01:59" },
+            { station: "Amsterdam Centraal", time: "02:19" },
+            { station: "Schiphol Airport", time: "02:41" }
+        ]
+    },
+    {
+        name: "Schiphol → Zwolle",
+        service: "Night of Saturday to Sunday",
+        stops: [
+            { station: "Schiphol Airport", time: "02:45" },
+            { station: "Amsterdam Centraal", time: "02:58" },
+            { station: "Almere", time: "03:21" },
+            { station: "Lelystad", time: "03:35" },
+            { station: "Zwolle", time: "04:01" }
+        ]
+    },
+    {
+        name: "Groningen → Schiphol",
+        service: "Friday night service",
+        stops: [
+            { station: "Groningen", time: "01:42" },
+            { station: "Assen", time: "01:58" },
+            { station: "Zwolle", time: "02:37" },
+            { station: "Lelystad Centrum", time: "03:05" },
+            { station: "Almere Centrum", time: "03:20" },
+            { station: "Amsterdam Centraal", time: "03:41" },
+            { station: "Schiphol Airport", time: "03:55" }
+        ]
+    },
+    {
+        name: "Schiphol → Groningen",
+        service: "Saturday morning service",
+        stops: [
+            { station: "Schiphol Airport", time: "04:49" },
+            { station: "Amsterdam Centraal", time: "05:02" },
+            { station: "Almere Centrum", time: "05:30" },
+            { station: "Lelystad Centrum", time: "05:48" },
+            { station: "Zwolle", time: "06:15" },
+            { station: "Assen", time: "06:55" },
+            { station: "Groningen", time: "07:12" }
+        ]
+    },
+    {
+        name: "Maastricht → Schiphol",
+        service: "Friday night service",
+        stops: [
+            { station: "Maastricht", time: "01:00" },
+            { station: "Sittard", time: "01:15" },
+            { station: "Roermond", time: "01:29" },
+            { station: "Weert", time: "01:43" },
+            { station: "Eindhoven", time: "01:59" },
+            { station: "'s-Hertogenbosch", time: "02:19" },
+            { station: "Utrecht", time: "02:48" },
+            { station: "Amsterdam Bijlmer Arena", time: "03:06" },
+            { station: "Amsterdam Centraal", time: "03:18" },
+            { station: "Schiphol Airport", time: "03:37" }
+        ]
+    },
+    {
+        name: "Schiphol → Maastricht",
+        service: "Saturday morning service",
+        stops: [
+            { station: "Schiphol Airport", time: "04:53" },
+            { station: "Amsterdam Centraal", time: "05:06" },
+            { station: "Amsterdam Bijlmer Arena", time: "05:22" },
+            { station: "Utrecht", time: "05:41" },
+            { station: "'s-Hertogenbosch", time: "06:10" },
+            { station: "Eindhoven", time: "06:31" },
+            { station: "Weert", time: "06:48" },
+            { station: "Roermond", time: "07:02" },
+            { station: "Sittard", time: "07:16" },
+            { station: "Maastricht", time: "07:30" }
+        ]
+    }
+];
+
+// ─── Helpers ──────────────────────────────────────────────────────────────
+function timeToMinutes(t) {
+    const [h, m] = t.split(":").map(Number);
+    return h * 60 + m;
+}
+
+function calcDuration(start, end) {
+    let s = timeToMinutes(start), e = timeToMinutes(end);
+    if (e < s) e += 1440;
+    const d = e - s;
+    return `${Math.floor(d/60)}h ${d%60}m`;
+}
+
+function findJourney(from, to) {
+    for (const route of timetableRoutes) {
+        const fi = route.stops.findIndex(s => s.station === from);
+        const ti = route.stops.findIndex(s => s.station === to);
+        if (fi !== -1 && ti !== -1 && fi < ti) {
+            return {
+                routeName: route.name,
+                service: route.service,
+                stopsSlice: route.stops.slice(fi, ti + 1),
+                departure: route.stops[fi].time,
+                arrival: route.stops[ti].time,
+                duration: calcDuration(route.stops[fi].time, route.stops[ti].time)
+            };
+        }
+    }
+    return null;
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return "Selected date";
+    const d = new Date(dateStr + "T12:00:00");
+    return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+
+// ─── Read URL params ──────────────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const from  = params.get("from")  || "";
+const to    = params.get("to")    || "";
+const when  = params.get("when")  || "";
+
+document.getElementById("from-output").textContent = from || "Departure";
+document.getElementById("to-output").textContent   = to   || "Destination";
+document.getElementById("date-output").textContent  = formatDate(when);
+
+const journey = findJourney(from, to);
+
+// ─── Build timeline HTML ──────────────────────────────────────────────────
+function buildTimeline(journey) {
+    const wrap = document.getElementById("timeline-wrap");
+
+    if (!journey) {
+        wrap.innerHTML = `<div class="no-route-notice">
+            No direct night train found for this route. Please check the timetable or try a different combination.
+        </div>`;
+        document.getElementById("service-info").textContent = "No direct route found";
+        document.getElementById("journey-duration").textContent = "See timetable";
+        return;
+    }
+
+    document.getElementById("service-info").textContent =
+        `${journey.routeName} · ${journey.service}`;
+    document.getElementById("journey-duration").textContent = journey.duration;
+
+    let html = "";
+    journey.stopsSlice.forEach((stop, i) => {
+        const isFirst = i === 0;
+        const isLast  = i === journey.stopsSlice.length - 1;
+        const dotClass = (isFirst || isLast) ? "stop-dot-big" : "stop-dot-sm";
+        const rowClass = (isFirst || isLast) ? "stop" : "intermediate-stop";
+
+        html += `
+        <div class="${rowClass}">
+            <div style="display:flex;flex-direction:column;align-items:center;padding-top:${isFirst||isLast?'4':'2'}px;">
+                <div class="${dotClass}"></div>
+                ${i < journey.stopsSlice.length - 1
+                    ? `<div style="flex:1;width:3px;min-height:${isFirst||isLast?'24':'16'}px;background:${(isFirst||isLast)?'var(--arriva-blue)':'rgba(0,135,161,0.25)'};margin-top:3px;"></div>`
+                    : ''
+                }
+            </div>
+            <div style="padding-bottom:${(isFirst||isLast)?'20':'10'}px;">
+                <span class="time">${stop.time}</span>
+                <span class="station">${stop.station}</span>
+            </div>
+        </div>`;
+    });
+
+    wrap.innerHTML = html;
+}
+
+buildTimeline(journey);
+
+// ─── Leaflet Map ──────────────────────────────────────────────────────────
+const map = L.map("route-map", {
+    zoomControl: true,
+    attributionControl: true,
+    scrollWheelZoom: true
+});
+
+// Dark-ish transport tile layer
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions">CARTO</a>',
+    maxZoom: 19
+}).addTo(map);
+
+// Label layer on top
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19,
+    pane: "shadowPane"
+}).addTo(map);
+
+function makeIcon(color, size) {
+    return L.divIcon({
+        className: "",
+        html: `<div style="
+            width:${size}px;height:${size}px;
+            border-radius:50%;
+            background:${color};
+            border:3px solid white;
+            box-shadow:0 0 0 2px ${color}, 0 3px 10px rgba(0,0,0,0.5);
+        "></div>`,
+        iconSize: [size, size],
+        iconAnchor: [size/2, size/2]
+    });
+}
+
+if (journey && journey.stopsSlice.length >= 2) {
+    const coords = journey.stopsSlice
+        .map(s => stationCoords[s.station])
+        .filter(Boolean);
+
+    if (coords.length >= 2) {
+        // Draw animated route line
+        const polyline = L.polyline(coords, {
+            color: "#0087a1",
+            weight: 5,
+            opacity: 0.9,
+            lineCap: "round",
+            lineJoin: "round",
+            dashArray: "12, 8",
+            dashOffset: "0"
+        }).addTo(map);
+
+        // Glow effect line underneath
+        L.polyline(coords, {
+            color: "#00c8e8",
+            weight: 10,
+            opacity: 0.15,
+            lineCap: "round"
+        }).addTo(map);
+
+        // Animate dash offset for movement feel
+        let offset = 0;
+        function animateLine() {
+            offset -= 1;
+            polyline.setStyle({ dashOffset: String(offset) });
+            requestAnimationFrame(animateLine);
+        }
+        animateLine();
+
+        // Add markers for each stop
+        journey.stopsSlice.forEach((stop, i) => {
+            const coord = stationCoords[stop.station];
+            if (!coord) return;
+
+            const isEnd = i === 0 || i === journey.stopsSlice.length - 1;
+            const icon = makeIcon(isEnd ? "#0087a1" : "#7b4fd4", isEnd ? 16 : 10);
+
+            const marker = L.marker(coord, { icon }).addTo(map);
+            marker.bindPopup(
+                `<strong>${stop.station}</strong><br>🕐 ${stop.time}`,
+                { closeButton: false, offset: [0, -6] }
+            );
+            marker.on("mouseover", () => marker.openPopup());
+            marker.on("mouseout",  () => marker.closePopup());
+        });
+
+        // Fit map to route with nice padding
+        const bounds = L.latLngBounds(coords);
+        map.fitBounds(bounds, { padding: [60, 60] });
+    }
+
+} else {
+    // No valid route — show full Netherlands
+    map.setView([52.3, 5.3], 7);
+
+    // Show all stations as dim dots
+    Object.entries(stationCoords).forEach(([name, coord]) => {
+        const icon = makeIcon("#4a2d80", 8);
+        L.marker(coord, { icon }).addTo(map)
+            .bindPopup(`<strong>${name}</strong>`, { closeButton: false });
+    });
+}
+</script>
+
+</body>
+</html>

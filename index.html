@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arriva Night Train - Home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="variant-b">
+
+<header class="hero">
+    <nav>
+
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="Arriva Logo">
+    </a>
+
+    <ul class="main-nav">
+
+        <li>
+            <a href="index.html" class="active">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="timetable.html">
+                Timetable
+            </a>
+        </li>
+
+        <li>
+            <a href="safety.html">
+                Night Travel Guide
+            </a>
+        </li>
+
+        <li>
+            <a href="FAQ.html">
+                Reviews
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+    <div class="header-container hero-content">
+        <p class="hero-kicker">ARRIVA NIGHT TRAIN AWARENESS</p>
+
+        <h1>Catch the night train. Skip the stress.</h1>
+
+        <p class="hero-subtitle">
+            Early flight? Late night? Long way home? Discover how Arriva’s night train can make nighttime travel feel clearer, safer, and more affordable.
+        </p>
+
+        <div class="hero-actions">
+            <a href="safety.html" class="hero-btn secondary">
+                What to expect at night
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="planner-section" id="journey-planner">
+        <div class="planner-container">
+
+            <div class="input-group autocomplete-group">
+                <label for="from">From</label>
+                <input type="text" id="from" placeholder="Groningen" autocomplete="off">
+                <div class="autocomplete-list" id="from-options"></div>
+            </div>
+
+            <div class="input-group autocomplete-group">
+                <label for="to">To</label>
+                <input type="text" id="to" placeholder="Schiphol Airport" autocomplete="off">
+                <div class="autocomplete-list" id="to-options"></div>
+            </div>
+
+            <div class="input-group">
+                <label for="when">When</label>
+                <input type="date" id="when">
+            </div>
+
+            <button class="plan-btn" type="button" onclick="goToTickets()">
+                View Journey →
+            </button>
+
+        </div>
+    </section>
+
+    <section class="value-prop social-layout">
+        <div class="impact-intro">
+            <h2>Night travel should not feel like a last resort.</h2>
+
+            <p class="section-subtext">
+                Whether you are catching an early flight, heading home after a late night, or trying to avoid the cost of a taxi or hotel, the night train can make nighttime travel feel more possible.
+            </p>
+        </div>
+
+        <div class="benefit-cards">
+
+            <div class="benefit-card issue-card" onclick="window.location.href='safety.html'">
+                <span class="card-label">FEEL SAFE</span>
+                <h3>Know what to expect before you travel</h3>
+                <p>Find clear safety information, see what support exists, and share feedback so Arriva can keep improving the night travel experience.</p>
+            </div>
+
+            <div class="benefit-card issue-card" onclick="window.location.href='safety.html#lens'">
+                <span class="card-label">SAVE MONEY</span>
+                <h3>Skip the hotel, avoid the taxi</h3>
+                <p>Late travel can become expensive fast. The night train gives travelers another public option when other choices feel out of reach.</p>
+            </div>
+
+            <div class="benefit-card issue-card" onclick="window.location.href='safety.html#progress'">
+                <span class="card-label">TRAVEL SUSTAINABLY</span>
+                <h3>Choose shared travel over solo rides</h3>
+                <p>A shared train journey can reduce reliance on individual car trips and make nighttime mobility more sustainable.</p>
+            </div>
+
+            <div class="benefit-card issue-card" onclick="window.location.href='FAQ.html#people'">
+                <span class="card-label">DIFFERENT PEOPLE.DIFFERENT JOURNEYS</span>
+                <h3>See who already rides at night</h3>
+                <p>Students, workers, airport passengers, and weekend travelers all use night travel differently. See where you fit in.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="homepage-reviews-section">
+        <div class="review-preview-heading">
+            <p class="section-tag">COMMUNITY FEEDBACK</p>
+            <h2>What travelers are saying</h2>
+            <p>Feedback from passengers helps make night travel clearer, safer, and more accountable.</p>
+        </div>
+
+        <div class="home-review-grid" id="home-review-grid">
+            <p class="loading">Loading latest reviews...</p>
+        </div>
+
+        <div class="review-preview-actions">
+            <a href="FAQ.html" class="review-preview-btn">
+                Read more or leave a review →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const stations = [
+        "Amsterdam Centraal",
+        "Schiphol Airport",
+        "Zwolle",
+        "Lelystad",
+        "Almere",
+        "Almere Centrum",
+        "Lelystad Centrum",
+        "Groningen",
+        "Assen",
+        "Maastricht",
+        "Sittard",
+        "Roermond",
+        "Weert",
+        "Eindhoven",
+        "'s-Hertogenbosch",
+        "Utrecht",
+        "Amsterdam Bijlmer Arena"
+    ];
+
+    function setupAutocomplete(inputId, listId) {
+
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+
+    function renderOptions(search = "") {
+
+        list.innerHTML = "";
+
+        const matches = stations.filter(station =>
+            station.toLowerCase().includes(search.toLowerCase())
+        );
+
+        matches.forEach(station => {
+
+            const option = document.createElement("div");
+
+            option.className = "autocomplete-option";
+
+            option.textContent = station;
+
+            option.addEventListener("mousedown", () => {
+
+                input.value = station;
+
+                // Hide dropdown after selecting
+                list.style.display = "none";
+            });
+
+            list.appendChild(option);
+        });
+
+        list.style.display = "block";
+    }
+
+    // Clicking input always shows ALL stations
+    input.addEventListener("focus", () => {
+        renderOptions("");
+    });
+
+    input.addEventListener("click", () => {
+        renderOptions("");
+    });
+
+    // Typing filters stations
+    input.addEventListener("input", () => {
+
+        const value = input.value.trim();
+
+        renderOptions(value);
+    });
+
+    input.addEventListener("blur", () => {
+
+        setTimeout(() => {
+
+            list.style.display = "none";
+
+            // Clear invalid entries
+            if (
+                input.value &&
+                !stations.includes(input.value)
+            ) {
+                input.value = "";
+            }
+
+        }, 150);
+    });
+}
+
+    function goToTickets() {
+        const from = document.getElementById("from").value.trim();
+        const to = document.getElementById("to").value.trim();
+        const when = document.getElementById("when").value;
+
+        if (!from || !to || !when) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        if (!stations.includes(from) || !stations.includes(to)) {
+            alert("Please select valid stations from the dropdown.");
+            return;
+        }
+
+        if (from === to) {
+            alert("From and To cannot be the same.");
+            return;
+        }
+
+        const url =
+            `tickets.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&when=${encodeURIComponent(when)}`;
+
+        window.location.href = url;
+    }
+
+    const supabaseUrl = "https://gjimojdiwiphiqmqmcob.supabase.co";
+
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqaW1vamRpd2lwaGlxbXFtY29iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzMDI0NjQsImV4cCI6MjA5NDg3ODQ2NH0.T1DB_Jl2WAzjcohJSmMFvX6Oi3lOqmr5axQxl71ks3Y";
+
+    async function loadHomepageReviews() {
+        const reviewGrid = document.getElementById("home-review-grid");
+
+        try {
+            if (!window.supabase) {
+                reviewGrid.innerHTML = "<p class='loading'>Reviews could not be loaded.</p>";
+                return;
+            }
+
+            const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+            const { data, error } = await supabaseClient
+                .from("ReviewsDB")
+                .select("name, overall, safety, suggestions, created_at")
+                .order("created_at", { ascending: false })
+                .limit(3);
+
+            if (error) {
+                console.error("Supabase error:", error);
+                reviewGrid.innerHTML = "<p class='loading'>Reviews could not be loaded.</p>";
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                reviewGrid.innerHTML = `
+                    <div class="home-review-card">
+                        <p>No reviews yet. Be the first to share your experience.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            reviewGrid.innerHTML = "";
+
+            data.forEach(review => {
+                const card = document.createElement("div");
+                card.className = "home-review-card";
+
+                card.innerHTML = `
+                    <p class="review-preview-text">
+                        “${escapeHTML(review.overall || "No comment shared.")}”
+                    </p>
+
+                    <div class="review-preview-safety">
+                        <strong>Safety:</strong>
+                        ${escapeHTML(review.safety || "No safety comment shared.")}
+                    </div>
+
+                    <span class="review-preview-name">
+                        ${escapeHTML(review.name || "Anonymous traveler")}
+                    </span>
+                `;
+
+                reviewGrid.appendChild(card);
+            });
+
+        } catch (err) {
+            console.error("Review loading failed:", err);
+            reviewGrid.innerHTML = "<p class='loading'>Reviews could not be loaded.</p>";
+        }
+    }
+
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>'"]/g, tag => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            "'": "&#39;",
+            '"': "&quot;"
+        }[tag]));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        setupAutocomplete("from", "from-options");
+        setupAutocomplete("to", "to-options");
+        loadHomepageReviews();
+    });
+</script>
+
+</body>
+</html>

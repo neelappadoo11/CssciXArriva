@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="variant-b">
+
+<header class="hero">
+  <nav>
+
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="Arriva Logo">
+    </a>
+
+    <ul class="main-nav">
+
+        <li>
+            <a href="index.html" class="active">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="timetable.html">
+                Timetable
+            </a>
+        </li>
+
+        <li>
+            <a href="safety.html">
+                Night Travel Guide
+            </a>
+        </li>
+
+        <li>
+            <a href="FAQ.html">
+                Reviews
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <div class="header-container">
+        <p class="hero-kicker">ARRIVA NIGHT TRAIN</p>
+        <h1>Guest Reviews</h1>
+        <p class="hero-subtitle">
+            Get to see the experiences of others and share your own experience!
+        </p>
+    </div>
+</header>
+
+<main>
+    <div class="review-page-layout"> 
+        <section class="reviews-section">
+            <div class="review-form">    
+                <h3>Share Your Experience</h3>
+                <div class="review-prompt">
+                    <p>We value your feedback! Please tell us about your trip below.</p>
+                </div>
+
+                <form id="add-review-form">
+                    <label for="review-name">Your Name (Optional)</label>
+                    <input type="text" id="review-name" placeholder="Leave blank for anonymous user">
+                    
+                    <label for="review-overall">Overall Experience</label>
+                    <textarea id="review-overall" rows="3" placeholder="How was the comfort, staff, and timing?" required></textarea>
+
+                    <label for="review-safety">Safety</label>
+                    <textarea id="review-safety" rows="3" placeholder="Did you feel secure during the night?" required></textarea>
+
+                    <label for="review-suggestions">Future Improvements</label>
+                    <textarea id="review-suggestions" rows="3" placeholder="How can we make this better?" required></textarea>
+
+                    <label for="review-image">Add a Photo (Optional)</label>
+                    <input type="file" id="review-image" accept="image/*" style="margin-bottom: 20px;">
+
+                    <button type="submit">Post Review</button>
+                </form>    
+            </div>
+            
+            <h2>Recent Reviews</h2>
+            <div id="reviews-container">
+                <p class="loading">Loading reviews...</p>
+            </div>
+        </section>
+
+        <aside class="review-image-side">
+            <img src="train.jpg" alt="Train Example">
+        </aside>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        const supabaseUrl = 'https://gjimojdiwiphiqmqmcob.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdqaW1vamRpd2lwaGlxbXFtY29iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzMDI0NjQsImV4cCI6MjA5NDg3ODQ2NH0.T1DB_Jl2WAzjcohJSmMFvX6Oi3lOqmr5axQxl71ks3Y';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        const reviewsContainer = document.getElementById('reviews-container');
+        const reviewForm = document.getElementById('add-review-form');
+
+        async function fetchReviews() {
+            const { data, error } = await supabase
+                .from('ReviewsDB')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Fout bij ophalen reviews:', error);
+                reviewsContainer.innerHTML = '<p>Could not load reviews. Please try again later.</p>';
+                return;
+            }
+
+            reviewsContainer.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                reviewsContainer.innerHTML = '<p>No reviews yet. Be the first!</p>';
+                return;
+            }
+
+            data.forEach(review => {
+                const article = document.createElement('article');
+                
+                let imageHTML = '';
+                if (review.image_url) {
+                    imageHTML = `<div class="review-img-wrapper"><img src="${escapeHTML(review.image_url)}" class="review-uploaded-img" alt="Review Image"></div>`;
+                }
+
+                article.innerHTML = `
+                    <p><strong>Overall Experience:</strong> ${escapeHTML(review.overall || 'No comment')}</p>
+                    <p><strong>Safety:</strong> ${escapeHTML(review.safety || 'No comment')}</p>
+                    <p><strong>Improvements:</strong> ${escapeHTML(review.suggestions || 'No comment')}</p>
+                    ${imageHTML}
+                    <p class="reviewer-name">- ${escapeHTML(review.name || 'anonymous user')}</p>
+                `;
+                reviewsContainer.appendChild(article);
+            });
+        }
+
+        reviewForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('review-name').value.trim();
+            const overallInput = document.getElementById('review-overall').value;
+            const safetyInput = document.getElementById('review-safety').value;
+            const suggestionsInput = document.getElementById('review-suggestions').value;
+            const imageInput = document.getElementById('review-image');
+
+            const submitButton = reviewForm.querySelector('button');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Posting...';
+
+            let imageUrl = null;
+
+            // Upload photo
+            if (imageInput.files.length > 0) {
+                const file = imageInput.files[0];
+                const fileExt = file.name.split('.').pop();
+                const fileName = `${Date.now()}.${fileExt}`;
+                const filePath = `${fileName}`;
+
+                const { data: uploadData, error: uploadError } = await supabase
+                    .storage
+                    .from('review-images')
+                    .upload(filePath, file);
+
+                if (uploadError) {
+                    console.error('Storage upload fout:', uploadError);
+                    alert('Could not upload image, review will be posted without photo.');
+                } else {
+                    const { data: urlData } = supabase
+                        .storage
+                        .from('review-images')
+                        .getPublicUrl(filePath);
+                    
+                    imageUrl = urlData.publicUrl;
+                }
+            }
+
+            const finalName = nameInput === "" ? "anonymous user" : nameInput;
+
+            const { error } = await supabase
+                .from('ReviewsDB')
+                .insert([{ 
+                    name: finalName, 
+                    overall: overallInput,
+                    safety: safetyInput,
+                    suggestions: suggestionsInput,
+                    image_url: imageUrl
+                }]);
+
+            if (error) {
+                alert('Something went wrong while posting your review. Please try again.');
+                console.error(error);
+            } else {
+                reviewForm.reset();
+                fetchReviews(); 
+            }
+
+            submitButton.disabled = false;
+            submitButton.textContent = 'Post Review';
+        });
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+        fetchReviews();
+    });
+</script>
+</body>
+</html>

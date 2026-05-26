@@ -1,0 +1,48 @@
+AI Tools and Platforms Used
+ChatGPT (OpenAI)
+Claude (Anthropic)
+Gemini (Google)
+
+Purpose of AI Usage
+
+The AI tools listed above were used as support and consultation tools during the development process. 
+English Grammar, Phrasing, and Spelling
+
+AI tools were used to:
+Correcting grammar and spelling errors
+Improving phrasing, readability, and flow of written text
+Refining the professional presentation and stylistic consistency of website text and english.
+
+CSS Styling and Web Design Support
+Finding suitable HTML/CSS tags and properties
+Improving coding efficiency and organisation (when coding across 5 people CSS often repeated to filter and clear repetition)
+Understanding methods for reusable styling (for example, implementing Arriva brand colours through CSS variables across multiple pages)
+Guidance on creating hover effects, card layouts.
+
+ Debugging and Technical Guidance
+Identify coding errors
+Explain why errors occurred
+Suggest debugging strategies and possible fixes
+Provide consultation on improving existing code functionality
+
+Through development process AI was used in our group to explain new concepts such as interactive maps,real time databse translations and other UX aspects
+however it was not used to generate ideas or messages that came from our meetings and own thoughts behind website development.
+Another usage was debugging as explained above. 
+Overall AI helped to assist,point out errors and help establish steps and mehtods to fix certain aspects to align them with our own project vision.
+The concepts,planning and implementation logic was made by our group through meetings and different planning stages.
+
+Responsibility Statement
+
+We confirm that:
+All AI-assisted outputs included in this project were reviewed, verified, and understood before being incorporated into the final submission.
+The submitted work is from our vision and own work into the project.
+AI tools were used as support resources and not as substitutes for our own development process.
+
+Signature:
+Neel Appadoo
+Yujie Wu
+Yutong Wang
+Krishiv Sobhani
+Jeremy Dijkstra
+
+Date: 26/05/2026

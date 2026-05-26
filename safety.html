@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Travel Guide - Arriva Night Train</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="variant-b">
+
+<header class="hero guide-hero">
+
+    <nav>
+
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="Arriva Logo">
+    </a>
+
+    <ul class="main-nav">
+
+        <li>
+            <a href="index.html" class="active">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="timetable.html">
+                Timetable
+            </a>
+        </li>
+
+        <li>
+            <a href="safety.html">
+                Night Travel Guide
+            </a>
+        </li>
+
+        <li>
+            <a href="FAQ.html">
+                Reviews
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <div class="header-container guide-hero-content">
+        <p class="hero-kicker">NIGHT TRAVEL GUIDE</p>
+
+        <h1>Night travel should feel easier to choose.</h1>
+
+        <p class="hero-subtitle">
+            A clearer guide to the support, people, and progress behind the Arriva night train.
+        </p>
+
+    </div>
+
+</header>
+
+<main class="guide-main">
+
+    <!-- SUPPORT CARDS -->
+
+    <section class="guide-card-grid first-guide-section" id="cards">
+
+        <article class="guide-card safety-card">
+            <p class="card-label">SAFETY</p>
+            <h3>Support should be visible, not hidden.</h3>
+            <p>
+                Night travel can feel unfamiliar. Clear safety information helps passengers know what to expect before boarding.
+            </p>
+
+            <ul>
+                <li>SOS buttons are available onboard.</li>
+                <li>CCTV is present in trains.</li>
+                <li>Staff members are expected to be present.</li>
+                <li>Delay updates appear on platform screens and travel information platforms.</li>
+            </ul>
+
+            <a href="https://over.arriva.nl/waar-we-voor-gaan/veiligheid-en-gezondheid/">Explore Arriva Safety →</a>
+        </article>
+
+        <article class="guide-card people-card" id="people">
+            <p class="card-label">REAL PEOPLE</p>
+            <h3>Different people use night travel for different reasons.</h3>
+            <p>
+                The night train becomes easier to consider when people can recognize themselves in the service.
+            </p>
+
+            <div class="people-tags">
+                <span>Students</span>
+                <span>Airport passengers</span>
+                <span>Shift workers</span>
+                <span>Weekend travelers</span>
+            </div>
+
+            <a href="FAQ.html">Read or leave a review →</a>
+        </article>
+
+    </section>
+
+    <!-- MOVING FORWARD -->
+
+    <section class="progress-section" id="progress">
+
+        <div>
+            <p class="section-tag">MOVING FORWARD TOGETHER</p>
+            <h2>Better night travel is built step by step.</h2>
+        </div>
+
+        <div class="progress-copy">
+            <p>
+                Arriva is working toward cleaner, safer, and more accessible public transport. The night train can be part of that progress when information is clear, support is visible, and passengers can share what still needs to improve.
+            </p>
+
+            <div class="progress-stats">
+                <div>
+                    <strong>57</strong>
+                    <span>electric trains</span>
+                </div>
+
+                <div>
+                    <strong>Level 5</strong>
+                    <span>CO₂ Performance Ladder</span>
+                </div>
+
+                <div>
+                    <strong>-59%</strong>
+                    <span>CO₂ emissions since 2019</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CHOOSE LENS -->
+
+    <section class="guide-lens-section" id="lens">
+
+        <div class="guide-lens-heading">
+            <p class="section-tag">CHOOSE YOUR LENS</p>
+            <h2>What would make the night train feel useful to you?</h2>
+        </div>
+
+        <div class="guide-lens-buttons">
+            <button class="lens-btn active" onclick="showGuideLens('safe', this)">Arriva's Priority</button>
+            <button class="lens-btn" onclick="showGuideLens('cost', this)">Night Mobility</button>
+            <button class="lens-btn" onclick="showGuideLens('simple', this)">Planning clearly</button>
+            <button class="lens-btn" onclick="showGuideLens('people', this)">Travel as ONE</button>
+        </div>
+
+        <div class="guide-lens-result">
+            <p class="result-label" id="lens-label">Safety and control</p>
+            <h3 id="lens-title">Know what support exists before you board.</h3>
+            <p id="lens-text">
+                Safety information works best when it is concrete. SOS buttons, CCTV, staff presence, and clear disruption communication can reduce uncertainty before nighttime travel.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- FEEDBACK -->
+
+    <section class="guide-accountability" id="feedback">
+
+        <div>
+            <p class="section-tag">COMMUNITY ACCOUNTABILITY</p>
+            <h2>What should Arriva improve next?</h2>
+
+            <p>
+                Better night travel cannot be built by Arriva alone. Passenger experiences, feedback, and ideas help shape a night train that feels safer, more trusted, and more accessible — not just a last resort.
+            </p>
+        </div>
+
+        <div class="accountability-actions">
+            <a href="FAQ.html" class="review-preview-btn">Share your experience →</a>
+            <a href="safety.html" class="outline-btn">View safety details</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const lensData = {
+        safe: {
+            label: "Safety and control",
+            title: "Know what support exists before you board.",
+            text: "Safety information works best when it is concrete. SOS buttons, CCTV, staff presence, and clear disruption communication can reduce uncertainty before nighttime travel."
+        },
+        cost: {
+            label: "Break Mobility Inequality ",
+            title: "Late night travel should not feel impossible.",
+            text: "For students, airport passengers, shift workers, or weekend travelers, late journeys often mean paying for a hotel or an expensive taxi simply because public options feel unavailable. With tickets ranging from around €5 to €15 depending on distance, the night train offers another way to get home that many people may not initially consider."
+        },
+        simple: {
+            label: "Information clarity",
+            title: "A clear route makes night travel feel more manageable.",
+            text: "Knowing the departure time, arrival time, stops, and support options in advance can make nighttime travel feel less uncertain. Planning is made easy with arriva's clear timetable scheduling and information alerts on any disrutptions and interruptions on the tracks."
+        },
+        people: {
+            label: "We are ONE ",
+            title: "Night travel should be visible.",
+            text: "Students, workers, airport travelers, and weekend passengers may use the same train for different reasons."
+        }
+    };
+
+    function showGuideLens(type, clickedButton) {
+        const data = lensData[type];
+
+        document.getElementById("lens-label").textContent = data.label;
+        document.getElementById("lens-title").textContent = data.title;
+        document.getElementById("lens-text").textContent = data.text;
+
+        document.querySelectorAll(".lens-btn").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        clickedButton.classList.add("active");
+    }
+</script>
+
+</body>
+</html>

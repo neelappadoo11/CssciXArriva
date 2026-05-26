@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Train Timetable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="hero timetable-hero">
+
+    <nav>
+
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="Arriva Logo">
+    </a>
+
+    <ul class="main-nav">
+
+        <li>
+            <a href="index.html" class="active">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="timetable.html">
+                Timetable
+            </a>
+        </li>
+
+        <li>
+            <a href="safety.html">
+                Night Travel Guide
+            </a>
+        </li>
+
+        <li>
+            <a href="FAQ.html">
+                Reviews
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+    <div class="header-container">
+        <p class="hero-kicker">ARRIVA NIGHT TRAIN</p>
+
+        <h1>Find your night route</h1>
+
+        <p class="hero-subtitle">
+            View the current fixed night train routes and departure times.
+        </p>
+    </div>
+
+</header>
+
+<main class="timetable-main">
+
+    <section class="timetable-wrapper">
+
+        <div class="timetable-toolbar route-only-toolbar">
+            <div class="toolbar-group">
+                <label for="route-filter">Choose route</label>
+
+                <select id="route-filter">
+                    <option value="all">Show all routes</option>
+                    <option value="zwolle">Zwolle ↔ Schiphol</option>
+                    <option value="groningen">Groningen ↔ Schiphol</option>
+                    <option value="maastricht">Maastricht ↔ Schiphol</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="timetable-grid">
+
+            <!-- Zwolle -->
+
+            <article class="timetable-card" data-route="zwolle">
+                <h2>Zwolle → Schiphol</h2>
+
+                <div class="route-meta">
+                    <span>Night of Friday to Saturday</span>
+                    <span>Arrival at Schiphol: 02:41</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">01:21</span><span class="stop-dot"></span><span class="stop-name">Zwolle</span></div>
+                    <div class="stop-row"><span class="stop-time">01:45</span><span class="stop-dot"></span><span class="stop-name">Lelystad</span></div>
+                    <div class="stop-row"><span class="stop-time">01:59</span><span class="stop-dot"></span><span class="stop-name">Almere</span></div>
+                    <div class="stop-row"><span class="stop-time">02:19</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">02:41</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                </div>
+            </article>
+
+            <article class="timetable-card" data-route="zwolle">
+                <h2>Schiphol → Zwolle</h2>
+
+                <div class="route-meta">
+                    <span>Night of Saturday to Sunday</span>
+                    <span>Departure from Schiphol: 02:45</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">02:45</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                    <div class="stop-row"><span class="stop-time">02:58</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">03:21</span><span class="stop-dot"></span><span class="stop-name">Almere</span></div>
+                    <div class="stop-row"><span class="stop-time">03:35</span><span class="stop-dot"></span><span class="stop-name">Lelystad</span></div>
+                    <div class="stop-row"><span class="stop-time">04:01</span><span class="stop-dot"></span><span class="stop-name">Zwolle</span></div>
+                </div>
+            </article>
+
+            <!-- Groningen -->
+
+            <article class="timetable-card" data-route="groningen">
+                <h2>Groningen → Schiphol</h2>
+
+                <div class="route-meta">
+                    <span>Friday night service</span>
+                    <span>Arrival at Schiphol: 03:55</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">01:42</span><span class="stop-dot"></span><span class="stop-name">Groningen</span></div>
+                    <div class="stop-row"><span class="stop-time">01:58</span><span class="stop-dot"></span><span class="stop-name">Assen</span></div>
+                    <div class="stop-row"><span class="stop-time">02:37</span><span class="stop-dot"></span><span class="stop-name">Zwolle</span></div>
+                    <div class="stop-row"><span class="stop-time">03:05</span><span class="stop-dot"></span><span class="stop-name">Lelystad Centrum</span></div>
+                    <div class="stop-row"><span class="stop-time">03:20</span><span class="stop-dot"></span><span class="stop-name">Almere Centrum</span></div>
+                    <div class="stop-row"><span class="stop-time">03:41</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">03:55</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                </div>
+            </article>
+
+            <article class="timetable-card" data-route="groningen">
+                <h2>Schiphol → Groningen</h2>
+
+                <div class="route-meta">
+                    <span>Saturday morning service</span>
+                    <span>Departure from Schiphol: 04:49</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">04:49</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                    <div class="stop-row"><span class="stop-time">05:02</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">05:30</span><span class="stop-dot"></span><span class="stop-name">Almere Centrum</span></div>
+                    <div class="stop-row"><span class="stop-time">05:48</span><span class="stop-dot"></span><span class="stop-name">Lelystad Centrum</span></div>
+                    <div class="stop-row"><span class="stop-time">06:15</span><span class="stop-dot"></span><span class="stop-name">Zwolle</span></div>
+                    <div class="stop-row"><span class="stop-time">06:55</span><span class="stop-dot"></span><span class="stop-name">Assen</span></div>
+                    <div class="stop-row"><span class="stop-time">07:12</span><span class="stop-dot"></span><span class="stop-name">Groningen</span></div>
+                </div>
+            </article>
+
+            <!-- Maastricht -->
+
+            <article class="timetable-card" data-route="maastricht">
+                <h2>Maastricht → Schiphol</h2>
+
+                <div class="route-meta">
+                    <span>Friday night service</span>
+                    <span>Arrival at Schiphol: 03:37</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">01:00</span><span class="stop-dot"></span><span class="stop-name">Maastricht</span></div>
+                    <div class="stop-row"><span class="stop-time">01:15</span><span class="stop-dot"></span><span class="stop-name">Sittard</span></div>
+                    <div class="stop-row"><span class="stop-time">01:29</span><span class="stop-dot"></span><span class="stop-name">Roermond</span></div>
+                    <div class="stop-row"><span class="stop-time">01:43</span><span class="stop-dot"></span><span class="stop-name">Weert</span></div>
+                    <div class="stop-row"><span class="stop-time">01:59</span><span class="stop-dot"></span><span class="stop-name">Eindhoven</span></div>
+                    <div class="stop-row"><span class="stop-time">02:19</span><span class="stop-dot"></span><span class="stop-name">'s-Hertogenbosch</span></div>
+                    <div class="stop-row"><span class="stop-time">02:48</span><span class="stop-dot"></span><span class="stop-name">Utrecht</span></div>
+                    <div class="stop-row"><span class="stop-time">03:06</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Bijlmer Arena</span></div>
+                    <div class="stop-row"><span class="stop-time">03:18</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">03:37</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                </div>
+            </article>
+
+            <article class="timetable-card" data-route="maastricht">
+                <h2>Schiphol → Maastricht</h2>
+
+                <div class="route-meta">
+                    <span>Saturday morning service</span>
+                    <span>Departure from Schiphol: 04:53</span>
+                </div>
+
+                <div class="stops-list">
+                    <div class="stop-row"><span class="stop-time">04:53</span><span class="stop-dot"></span><span class="stop-name">Schiphol Airport</span></div>
+                    <div class="stop-row"><span class="stop-time">05:06</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Centraal</span></div>
+                    <div class="stop-row"><span class="stop-time">05:22</span><span class="stop-dot"></span><span class="stop-name">Amsterdam Bijlmer Arena</span></div>
+                    <div class="stop-row"><span class="stop-time">05:41</span><span class="stop-dot"></span><span class="stop-name">Utrecht</span></div>
+                    <div class="stop-row"><span class="stop-time">06:10</span><span class="stop-dot"></span><span class="stop-name">'s-Hertogenbosch</span></div>
+                    <div class="stop-row"><span class="stop-time">06:31</span><span class="stop-dot"></span><span class="stop-name">Eindhoven</span></div>
+                    <div class="stop-row"><span class="stop-time">06:48</span><span class="stop-dot"></span><span class="stop-name">Weert</span></div>
+                    <div class="stop-row"><span class="stop-time">07:02</span><span class="stop-dot"></span><span class="stop-name">Roermond</span></div>
+                    <div class="stop-row"><span class="stop-time">07:16</span><span class="stop-dot"></span><span class="stop-name">Sittard</span></div>
+                    <div class="stop-row"><span class="stop-time">07:30</span><span class="stop-dot"></span><span class="stop-name">Maastricht</span></div>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const routeFilter = document.getElementById("route-filter");
+    const timetableCards = document.querySelectorAll(".timetable-card");
+
+    routeFilter.addEventListener("change", () => {
+        const selectedRoute = routeFilter.value;
+
+        timetableCards.forEach(card => {
+            if (selectedRoute === "all" || card.dataset.route === selectedRoute) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
